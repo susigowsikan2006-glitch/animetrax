@@ -1,0 +1,58 @@
+{% extends 'animeapp/base.html' %}
+{% block content %}
+
+<h2 style="color: #ffa502; border-left: 4px solid #ff4757; padding-left: 10px;">Log New Stream Entry with Poster (Create)</h2>
+
+<form method="POST" enctype="multipart/form-data" style="background: #111827; padding: 25px; border-radius: 12px; display: grid; gap: 15px; margin-bottom: 45px;">
+    {% csrf_token %}
+    <div style="display: flex; gap: 15px;">
+        <input type="text" name="title" placeholder="Anime/Manga Title" required class="input-glow" style="flex: 2;">
+        <select name="content_type" class="input-glow" style="flex: 1;">
+            <option value="ANIME">Anime Series</option>
+            <option value="MANGA">Manga Book</option>
+            <option value="MANHWA">Manhwa Webtoon</option>
+        </select>
+    </div>
+    <div style="display: flex; gap: 15px; align-items: center;">
+        <input type="number" name="episode" placeholder="Current Episode/Chapter" class="input-glow" style="flex: 1;">
+        <input type="text" name="notes" placeholder="Short Review Notes" class="input-glow" style="flex: 2;">
+        <input type="file" name="poster" accept="image/*" class="input-glow" style="flex: 1.5; border: 1px dashed #ff4757;">
+    </div>
+    <button type="submit" class="btn-action" style="width: 200px; justify-self: end;">Add to Watchlist</button>
+</form>
+
+<h2 style="color: #ff4757;">Your Dynamic Content Stream Tracker</h2>
+<div class="anime-card-grid">
+    {% for item in items %}
+    <div class="otaku-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        
+        {% if item.poster %}
+            <div style="width: 100%; height: 180px; overflow: hidden; border-radius: 8px; margin-bottom: 12px;">
+                <img src="{{ item.poster.url }}" alt="{{ item.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        {% else %}
+            <div style="width: 100%; height: 180px; background: #2f3542; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-bottom: 12px; color: #747d8c;">
+                🎬 No Poster Uploaded
+            </div>
+        {% endif %}
+
+        <div>
+            <span style="background: #ff4757; color: white; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; float: right;">
+                {{ item.get_content_type_display }}
+            </span>
+            <h3 style="margin: 0 0 10px 0; color: #fff;">{{ item.title }}</h3>
+            <p style="color: #ffa502; font-weight: bold; margin: 5px 0;">Ep/Ch: {{ item.current_episode }}</p>
+            <p style="color: #a4b0be; font-size: 13px; font-style: italic; min-height: 35px;">Memo: {{ item.notes|default:"No updates logged." }}</p>
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px;">
+            <a href="{% url 'update-anime' item.id %}" class="btn-action" style="background: #2ed573; padding: 6px 12px; font-size: 13px;">Update</a>
+            <a href="{% url 'delete-anime' item.id %}" class="btn-action" style="background: #ff4757; padding: 6px 12px; font-size: 13px;">Drop</a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="color: #a4b0be; font-size: 16px;">Watchlist stream is clean!</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

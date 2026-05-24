@@ -1,0 +1,23 @@
+{% extends 'animeapp/base.html' %}
+{% block content %}
+
+<h2>Modify Content Station Data (Update)</h2>
+<p style="color: #ffa502; font-size: 18px;">Series Node Target: <strong>{{ item.title }}</strong></p>
+
+<form method="POST" style="background: #111827; padding: 30px; border-radius: 12px; display: flex; flex-direction: column; gap: 20px;">
+    {% csrf_token %}
+    <div>
+        <label style="display: block; margin-bottom: 8px;">Advance Episode/Chapter Level Metric Target:</label>
+        <input type="number" name="episode" value="{{ item.current_episode }}" class="input-glow" style="width: 50%;">
+    </div>
+    <div>
+        <label style="display: block; margin-bottom: 8px;">Logs Update Notes:</label>
+        <textarea name="notes" rows="3" class="input-glow" style="width: 95%;">{{ item.notes }}</textarea>
+    </div>
+    <div>
+        <button type="submit" class="btn-action">Commit Track Changes</button>
+        <a href="{% url 'otaku-dashboard' %}" style="color: #a4b0be; margin-left: 20px; text-decoration: none;">Abort Mission</a>
+    </div>
+</form>
+
+{% endblock %}
